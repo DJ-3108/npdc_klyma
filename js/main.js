@@ -17,7 +17,13 @@ const loginForm = document.getElementById('login-form');
 const signupForm = document.getElementById('signup-form');
 
 function toggleAuth(type) {
-    modal.style.display = 'block';
+    // Detect scrollbar width to prevent layout shift
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
+
+    modal.style.display = 'flex'; // Use flex for centering
+    document.body.classList.add('modal-open');
+
     if (type === 'login') {
         loginForm.style.display = 'block';
         signupForm.style.display = 'none';
@@ -29,6 +35,7 @@ function toggleAuth(type) {
 
 function closeAuth() {
     modal.style.display = 'none';
+    document.body.classList.remove('modal-open');
 }
 
 window.onclick = function (event) {
